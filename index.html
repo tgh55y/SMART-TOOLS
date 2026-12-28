@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTools | أدواتك الذكية</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: #080d1b;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: #4934bb;
+    filter: blur(180px);
+    opacity: .22;
+    top: -250px;
+    right: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #087ca7;
+    filter: blur(180px);
+    opacity: .16;
+    bottom: -250px;
+    left: -150px;
+    z-index: -1;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin: auto;
+}
+
+header {
+    padding: 25px 0;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.logo span {
+    color: #8b78ff;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.lang-btn {
+    background: #ffffff12;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #ffffff20;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 15px 55px;
+}
+
+.badge {
+    display: inline-block;
+    background: #7964ff20;
+    color: #a99cff;
+    border: 1px solid #7964ff50;
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 58px);
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #9c8aff, #50c9ff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #a6aec2;
+    font-size: 17px;
+    line-height: 2;
+}
+
+.search {
+    max-width: 550px;
+    margin: 30px auto 0;
+}
+
+.search input {
+    width: 100%;
+    padding: 17px 20px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    border-radius: 14px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.search input:focus,
+input:focus,
+select:focus {
+    border-color: #8b78ff;
+    box-shadow: 0 0 0 3px #8b78ff20;
+}
+
+.section-title {
+    margin: 25px 0;
+    font-size: 23px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    padding-bottom: 40px;
+}
+
+.tool-card {
+    background: linear-gradient(145deg, #151e35, #10172a);
+    border: 1px solid #ffffff13;
+    border-radius: 18px;
+    padding: 25px;
+    transition: .3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card:hover {
+    transform: translateY(-7px);
+    border-color: #8975ff90;
+    box-shadow: 0 15px 35px #0005;
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #7964ff25;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.tool-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.tool-card p {
+    color: #9ca8bd;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.open-label {
+    color: #9b8aff;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.panel {
+    display: none;
+    background: #141d33;
+    border: 1px solid #ffffff20;
+    border-radius: 20px;
+    padding: 28px;
+    margin: 10px 0 60px;
+    animation: appear .3s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+}
+
+.panel label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #c2cbe0;
+    font-size: 14px;
+}
+
+.panel input,
+.panel select {
+    width: 100%;
+    padding: 14px;
+    background: #0b1222;
+    color: white;
+    border: 1px solid #ffffff20;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+}
+
+.panel input[type="checkbox"],
+.panel input[type="range"] {
+    width: auto;
+}
+
+.action-btn {
+    background: linear-gradient(90deg, #725bff, #398fe9);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.action-btn:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.result {
+    background: #080f20;
+    border: 1px solid #ffffff15;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 20px;
+    color: #75d8ff;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.close-btn {
+    float: left;
+    background: #ffffff15;
+    color: white;
+    border-radius: 8px;
+    padding: 8px 13px;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    color: #c2cbe0;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid #ffffff12;
+    padding: 25px;
+    color: #78849b;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .hero { padding-top: 55px; }
+    .panel { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <div class="logo">Smart<span>Tools</span></div>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="badge" id="badge">مساحة ذكية لإنجازك</div>
+    <h1 id="mainTitle">أدوات ذكية <span>لحياة أسهل</span></h1>
+    <p id="mainDesc">مجموعة أدوات بسيطة وسريعة تساعدك على إنجاز مهامك اليومية.</p>
+
+    <div class="search">
+        <input id="searchInput" type="text" placeholder="ابحث عن أداة..." oninput="searchTools()">
+    </div>
+</section>
+
+<h2 class="section-title" id="toolsTitle">اكتشف أدواتنا</h2>
+
+<section class="tools-grid" id="toolsGrid">
+
+    <div class="tool-card" data-name="النسبة المئوية percentage" onclick="openTool('percentage')">
+        <div class="icon">％</div>
+        <h3 data-ar="حاسبة النسبة المئوية" data-en="Percentage Calculator">حاسبة النسبة المئوية</h3>
+        <p data-ar="احسب النسب المئوية بسهولة وسرعة." data-en="Calculate percentages quickly and easily.">احسب النسب المئوية بسهولة وسرعة.</p>
+        <div class="open-label" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</div>
+    </div>
+
+    <div class="tool-card" data-name="الخصم discount" onclick="openTool('discount')">
+        <div class="icon">％</div>
+        <h3 data-ar="حاسبة الخصم" data-en="Discount Calculator">حاسبة الخصم</h3>
+        <p data-ar="اعرف السعر النهائي بعد الخصم." data-en="Find the final price after discount.">اعرف السعر النهائي بعد الخصم.</p>
+        <div class="open-label" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</div>
+    </div>
+
+    <div class="tool-card" data-name="كلمة المرور password" onclick="openTool('password')">
+        <div class="icon">🔐</div>
+        <h3 data-ar="مولد كلمات المرور" data-en="Password Generator">مولد كلمات المرور</h3>
+        <p data-ar="أنشئ كلمة مرور عشوائية قوية." data-en="Create a random strong password.">أنشئ كلمة مرور عشوائية قوية.</p>
+        <div class="open-label" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</div>
+    </div>
+
+    <div class="tool-card" data-name="العمر age" onclick="openTool('age')">
+        <div class="icon">🎂</div>
+        <h3 data-ar="حاسبة العمر" data-en="Age Calculator">حاسبة العمر</h3>
+        <p data-ar="احسب عمرك بالتاريخ الميلادي." data-en="Calculate your age by birth date.">احسب عمرك بالتاريخ الميلادي.</p>
+        <div class="open-label" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</div>
+    </div>
+
+    <div class="tool-card" data-name="النص الكلمات text" onclick="openTool('text')">
+        <div class="icon">📝</div>
+        <h3 data-ar="عداد النصوص" data-en="Text Counter">عداد النصوص</h3>
+        <p data-ar="احسب الكلمات والحروف والمسافات." data-en="Count words, characters and spaces.">احسب الكلمات والحروف والمسافات.</p>
+        <div class="open-label" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</div>
+    </div>
+
+    <div class="tool-card" data-name="تحويل الوحدات converter" onclick="openTool('converter')">
+        <div class="icon">📐</div>
+        <h3 data-ar="تحويل الوحدات" data-en="Unit Converter">تحويل الوحدات</h3>
+        <p data-ar="حوّل بين وحدات القياس المختلفة." data-en="Convert between measurement units.">حوّل بين وحدات القياس المختلفة.</p>
+        <div class="open-label" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</div>
+    </div>
+
+    <div class="tool-card" data-name="الادخار savings" onclick="openTool('savings')">
+        <div class="icon">💰</div>
+        <h3 data-ar="حاسبة الادخار" data-en="Savings Calculator">حاسبة الادخار</h3>
+        <p data-ar="احسب مجموع مدخراتك خلال فترة معينة." data-en="Calculate your savings over time.">احسب مجموع مدخراتك خلال فترة معينة.</p>
+        <div class="open-label" data-ar="افتح الأداة ←" data-en="Open tool →">افتح الأداة ←</div>
+    </div>
+
+</section>
+
+<section class="panel" id="panel">
+    <button class="close-btn" onclick="closeTool()">✕</button>
+    <div id="toolContent"></div>
+</section>
+
+</main>
+
+<footer id="footer">SmartTools © 2026 — جميع الحقوق محفوظة</footer>
+
+<script>
+let language = "ar";
+
+const translations = {
+    ar: {
+        badge: "مساحة ذكية لإنجازك",
+        title: 'أدوات ذكية <span>لحياة أسهل</span>',
+        desc: "مجموعة أدوات بسيطة وسريعة تساعدك على إنجاز مهامك اليومية.",
+        tools: "اكتشف أدواتنا",
+        search: "ابحث عن أداة...",
+        lang: "English",
+        footer: "SmartTools © 2026 — جميع الحقوق محفوظة"
+    },
+    en: {
+        badge: "A smarter space for productivity",
+        title: 'Smart Tools <span>For Easier Life</span>',
+        desc: "Simple and fast tools to help you with everyday tasks.",
+        tools: "Explore Our Tools",
+        search: "Search for a tool...",
+        lang: "العربية",
+        footer: "SmartTools © 2026 — All Rights Reserved"
+    }
+};
+
+function toggleLanguage() {
+    language = language === "ar" ? "en" : "ar";
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("badge").textContent = translations[language].badge;
+    document.getElementById("mainTitle").innerHTML = translations[language].title;
+    document.getElementById("mainDesc").textContent = translations[language].desc;
+    document.getElementById("toolsTitle").textContent = translations[language].tools;
+    document.getElementById("searchInput").placeholder = translations[language].search;
+    document.getElementById("langBtn").textContent = translations[language].lang;
+    document.getElementById("footer").textContent = translations[language].footer;
+
+    document.querySelectorAll("[data-ar]").forEach(el => {
+        el.textContent = el.dataset[language];
+    });
+
+    if (currentTool) openTool(currentTool);
+}
+
+function searchTools() {
+    const value = document.getElementById("searchInput").value.toLowerCase();
+
+    document.querySelectorAll(".tool-card").forEach(card => {
+        card.style.display = card.dataset.name.toLowerCase().includes(value) ||
+            card.textContent.toLowerCase().includes(value) ? "" : "none";
+    });
+}
+
+let currentTool = "";
+
+function openTool(type) {
+    currentTool = type;
+
+    const panel = document.getElementById("panel");
+    const content = document.getElementById("toolContent");
+    const ar = language === "ar";
+
+    const tools = {
+        percentage: `
+            <h2>${ar ? "حاسبة النسبة المئوية" : "Percentage Calculator"}</h2>
+            <label>${ar ? "الرقم" : "Number"}</label>
+            <input type="number" id="pNum" placeholder="200">
+            <label>${ar ? "النسبة المئوية" : "Percentage"}</label>
+            <input type="number" id="pPercent" placeholder="15">
+            <button class="action-btn" onclick="calculate('percentage')">${ar ? "احسب" : "Calculate"}</button>
+            <div class="result" id="result">${ar ? "ستظهر النتيجة هنا" : "Result will appear here"}</div>
+        `,
+
+        discount: `
+            <h2>${ar ? "حاسبة الخصم" : "Discount Calculator"}</h2>
+            <label>${ar ? "السعر الأصلي" : "Original Price"}</label>
+            <input type="number" id="dPrice" placeholder="200">
+            <label>${ar ? "نسبة الخصم %" : "Discount %"}</label>
+            <input type="number" id="dPercent" placeholder="25">
+            <button class="action-btn" onclick="calculate('discount')">${ar ? "احسب السعر" : "Calculate"}</button>
+            <div class="result" id="result">${ar ? "ستظهر النتيجة هنا" : "Result will appear here"}</div>
+        `,
+
+        password: `
+            <h2>${ar ? "مولد كلمات المرور" : "Password Generator"}</h2>
+            <label>${ar ? "طول كلمة المرور" : "Password Length"}</label>
+            <input type="range" id="passLength" min="8" max="64" value="16" oninput="document.getElementById('lengthValue').textContent=this.value">
+            <div id="lengthValue">16</div>
+
+            <div class="check-row"><input type="checkbox" id="upper" checked><span>${ar ? "أحرف كبيرة" : "Uppercase letters"}</span></div>
+            <div class="check-row"><input type="checkbox" id="lower" checked><span>${ar ? "أحرف صغيرة" : "Lowercase letters"}</span></div>
+            <div class="check-row"><input type="checkbox" id="numbers" checked><span>${ar ? "أرقام" : "Numbers"}</span></div>
+            <div class="check-row"><input type="checkbox" id="symbols"><span>${ar ? "رموز" : "Symbols"}</span></div>
+
+            <button class="action-btn" onclick="generatePassword()">${ar ? "إنشاء كلمة مرور" : "Generate Password"}</button>
+            <button class="action-btn" onclick="copyPassword()">${ar ? "نسخ" : "Copy"}</button>
+            <div class="result" id="passwordResult">${ar ? "كلمة المرور ستظهر هنا" : "Password will appear here"}</div>
+            <p style="color:#9ca8bd;margin-top:12px;font-size:12px">${ar ? "تُنشأ كلمة المرور على جهازك ولا تُرسل إلى خادم." : "Your password is generated locally and is not sent to a server."}</p>
+        `,
+
+        age: `
+            <h2>${ar ? "حاسبة العمر" : "Age Calculator"}</h2>
+            <label>${ar ? "تاريخ الميلاد" : "Date of Birth"}</label>
+            <input type="date" id="birthDate">
+            <button class="action-btn" onclick="calculate('age')">${ar ? "احسب عمري" : "Calculate Age"}</button>
+            <div class="result" id="result">${ar ? "ستظهر النتيجة هنا" : "Result will appear here"}</div>
+        `,
+
+        text: `
+            <h2>${ar ? "عداد النصوص" : "Text Counter"}</h2>
+            <label>${ar ? "اكتب النص هنا" : "Write your text here"}</label>
+            <textarea id="textInput" oninput="countText()" style="width:100%;height:150px;padding:15px;background:#0b1222;color:white;border:1px solid #ffffff20;border-radius:10px;font-family:inherit" placeholder="${ar ? "اكتب أو الصق النص..." : "Type or paste text..."}"></textarea>
+            <div class="result" id="textResult">${ar ? "الكلمات: 0 | الحروف: 0 | بدون مسافات: 0" : "Words: 0 | Characters: 0 | Without spaces: 0"}</div>
+        `,
+
+        converter: `
+            <h2>${ar ? "تحويل الوحدات" : "Unit Converter"}</h2>
+            <label>${ar ? "القيمة" : "Value"}</label>
+            <input type="number" id="cValue" placeholder="5">
+            <label>${ar ? "نوع التحويل" : "Conversion Type"}</label>
+            <select id="cType">
+                <option value="kg">${ar ? "كيلوغرام إلى غرام" : "Kilograms to Grams"}</option>
+                <option value="g">${ar ? "غرام إلى كيلوغرام" : "Grams to Kilograms"}</option>
+                <option value="cm">${ar ? "سنتيمتر إلى متر" : "Centimeters to Meters"}</option>
+                <option value="m">${ar ? "متر إلى سنتيمتر" : "Meters to Centimeters"}</option>
+            </select>
+            <button class="action-btn" onclick="calculate('converter')">${ar ? "حوّل" : "Convert"}</button>
+            <div class="result" id="result">${ar ? "ستظهر النتيجة هنا" : "Result will appear here"}</div>
+        `,
+
+        savings: `
+            <h2>${ar ? "حاسبة الادخار" : "Savings Calculator"}</h2>
+            <label>${ar ? "المبلغ الذي تدخره شهرياً" : "Monthly Savings"}</label>
+            <input type="number" id="sAmount" placeholder="500">
+            <label>${ar ? "عدد الأشهر" : "Number of Months"}</label>
+            <input type="number" id="sMonths" placeholder="12">
+            <button class="action-btn" onclick="calculate('savings')">${ar ? "احسب مدخراتي" : "Calculate Savings"}</button>
+            <div class="result" id="result">${ar ? "ستظهر النتيجة هنا" : "Result will appear here"}</div>
+        `
+    };
+
+    content.innerHTML = tools[type] || "";
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function closeTool() {
+    document.getElementById("panel").style.display = "none";
+    currentTool = "";
+}
+
+function calculate(type) {
+    const ar = language === "ar";
+    const result = document.getElementById("result");
+
+    if (type === "percentage") {
+        const n = Number(document.getElementById("pNum").value);
+        const p = Number(document.getElementById("pPercent").value);
+
+        if (!document.getElementById("pNum").value || !document.getElementById("pPercent").value)
+            return result.textContent = ar ? "أدخل القيم المطلوبة." : "Enter the required values.";
+
+        result.textContent = `${n} × ${p}% = ${(n * p / 100).toLocaleString()}`;
+    }
+
+    if (type === "discount") {
+        const price = Number(document.getElementById("dPrice").value);
+        const percent = Number(document.getElementById("dPercent").value);
+
+        if (!document.getElementById("dPrice").value || !document.getElementById("dPercent").value || price < 0 || percent < 0 || percent > 100)
+            return result.textContent = ar ? "أدخل قيماً صحيحة، والخصم بين 0 و100." : "Enter valid values; discount must be 0–100.";
+
+        const finalPrice = price - (price * percent / 100);
+        result.textContent = ar ? `السعر بعد الخصم: ${finalPrice.toLocaleString()}` : `Final price: ${finalPrice.toLocaleString()}`;
+    }
+
+    if (type === "age") {
+        const value = document.getElementById("birthDate").value;
+        if (!value) return result.textContent = ar ? "اختر تاريخ الميلاد." : "Choose a birth date.";
+
+        const birth = new Date(value + "T00:00:00");
+        const today = new Date();
+
+        if (birth > today) return result.textContent = ar ? "تاريخ الميلاد لا يمكن أن يكون في المستقبل." : "Birth date cannot be in the future.";
+
+        let years = today.getFullYear() - birth.getFullYear();
+        let months = today.getMonth() - birth.getMonth();
+        let days = today.getDate() - birth.getDate();
+
+        if (days < 0) {
+            months--;
+            days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        result.textContent = ar ?
+            `عمرك: ${years} سنة و ${months} شهر و ${days} يوم` :
+            `Age: ${years} years, ${months} months and ${days} days`;
+    }
+
+    if (type === "converter") {
+        const value = Number(document.getElementById("cValue").value);
+        const kind = document.getElementById("cType").value;
+
+        if (!document.getElementById("cValue").value)
+            return result.textContent = ar ? "أدخل القيمة." : "Enter a value.";
+
+        const conversions = {
+            kg: [value * 1000, "g"],
+            g: [value / 1000, "kg"],
+            cm: [value / 100, "m"],
+            m: [value * 100, "cm"]
+        };
+
+        result.textContent = `${conversions[kind][0].toLocaleString()} ${conversions[kind][1]}`;
+    }
+
+    if (type === "savings") {
+        const amount = Number(document.getElementById("sAmount").value);
+        const months = Number(document.getElementById("sMonths").value);
+
+        if (!document.getElementById("sAmount").value || !document.getElementById("sMonths").value || amount < 0 || months < 0)
+            return result.textContent = ar ? "أدخل قيماً صحيحة." : "Enter valid values.";
+
+        const total = amount * months;
+        result.textContent = ar ?
+            `إجمالي مدخراتك: ${total.toLocaleString()}` :
+            `Total savings: ${total.toLocaleString()}`;
+    }
+}
+
+function countText() {
+    const text = document.getElementById("textInput").value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const chars = text.length;
+    const noSpaces = text.replace(/\s/g, "").length;
+    const ar = language === "ar";
+
+    document.getElementById("textResult").textContent = ar ?
+        `الكلمات: ${words} | الحروف: ${chars} | بدون مسافات: ${noSpaces}` :
+        `Words: ${words} | Characters: ${chars} | Without spaces: ${noSpaces}`;
+}
+
+function generatePassword() {
+    const length = Number(document.getElementById("passLength").value);
+    const sets = [];
+
+    if (document.getElementById("upper").checked) sets.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    if (document.getElementById("lower").checked) sets.push("abcdefghijklmnopqrstuvwxyz");
+    if (document.getElementById("numbers").checked) sets.push("0123456789");
+    if (document.getElementById("symbols").checked) sets.push("!@#$%^&*()-_=+");
+
+    const output = document.getElementById("passwordResult");
+
+    if (!sets.length) {
+        output.textContent = language === "ar" ? "اختر نوعاً واحداً على الأقل." : "Select at least one character type.";
+        return;
+    }
+
+    if (!window.crypto || !crypto.getRandomValues) {
+        output.textContent = language === "ar" ? "المتصفح لا يدعم التوليد الآمن." : "Secure generation is not supported by this browser.";
+        return;
+    }
+
+    const all = sets.join("");
+    const randomIndex = max => {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        return array[0] % max;
+    };
+
+    let password = sets.map(set => set[randomIndex(set.length)]);
+
+    while (password.length < length) {
+        password.push(all[randomIndex(all.length)]);
+    }
+
+    for (let i = password.length - 1; i > 0; i--) {
+        const j = randomIndex(i + 1);
+        [password[i], password[j]] = [password[j], password[i]];
+    }
+
+    window.generatedPassword = password.join("");
+    output.textContent = window.generatedPassword;
+}
+
+async function copyPassword() {
+    const value = window.generatedPassword;
+    const output = document.getElementById("passwordResult");
+    const ar = language === "ar";
+
+    if (!value) {
+        output.textContent = ar ? "أنشئ كلمة مرور أولاً." : "Generate a password first.";
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(value);
+        output.textContent = ar ? "تم نسخ كلمة المرور!" : "Password copied!";
+    } catch {
+        output.textContent = value;
+    }
+}
+</script>
+
+</body>
+</html>
