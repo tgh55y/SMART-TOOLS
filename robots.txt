@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tgh55y.github.io/SMART-TOOLS/sitemap.xml
